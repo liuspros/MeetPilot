@@ -1,13 +1,22 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MeetPilot</string>
     <string name="tagline">Never miss a meeting again</string>
 
+    <!-- Navigation -->
     <string name="nav_meetings">Meetings</string>
     <string name="nav_recordings">Recordings</string>
     <string name="nav_groups">Groups</string>
     <string name="nav_settings">Settings</string>
 
+    <!-- Missing resources -->
+    <string name="settings_title">Settings</string>
+    <string name="menu_import">Import</string>
+    <string name="menu_recordings">Recordings</string>
+    <string name="menu_settings">Settings</string>
+
+    <!-- Meetings -->
     <string name="add_meeting">Add meeting</string>
     <string name="join">Join</string>
     <string name="stop">Stop</string>
@@ -17,23 +26,28 @@
     <string name="empty_title">No meetings yet</string>
     <string name="empty_text">Tap \"Add meeting\" and paste a Google Meet link, or share a link to MeetPilot from WhatsApp, Chrome or Gmail.</string>
 
+    <!-- Recordings -->
     <string name="recordings_empty">No recordings yet.\nOpen a meeting card, tap the menu and choose \"Record audio\".</string>
     <string name="recording_active">Recording in progress</string>
 
+    <!-- Groups -->
     <string name="create_group">New group</string>
     <string name="join_group">Join with code</string>
     <string name="groups_empty">Create a group for your class or team, then share its invite code. Meetings added to a group reach every member, with a push notification.</string>
 
+    <!-- Authentication -->
     <string name="hint_name">Full name</string>
     <string name="hint_email">Email address</string>
     <string name="hint_password">Password</string>
     <string name="forgot_password">Forgot password?</string>
 
+    <!-- Account -->
     <string name="section_account">ACCOUNT</string>
     <string name="sign_out">Sign out</string>
     <string name="send_verification">Send verification email</string>
     <string name="notification_settings">Notification settings</string>
 
+    <!-- Meeting reminders -->
     <string name="settings_remind_header">REMIND ME BEFORE THE MEETING</string>
     <string name="remind_60">1 hour before</string>
     <string name="remind_30">30 minutes before</string>
@@ -41,8 +55,11 @@
     <string name="remind_15">15 minutes before</string>
     <string name="remind_10">10 minutes before</string>
     <string name="remind_5">5 minutes before</string>
+
+    <!-- Meeting start settings -->
     <string name="settings_start_note">You always get a notification at the start time.</string>
     <string name="settings_start_header">AT START TIME</string>
     <string name="auto_open">Open Google Meet automatically</string>
     <string name="allow_overlay">Allow reliable auto-open</string>
+
 </resources>
