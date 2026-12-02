@@ -124,8 +124,7 @@ public class MeetingsFragment extends Fragment implements MeetingAdapter.Listene
                 }
             }
         });
-
-        fab.setOnClickListener(v -> AddMeetingSheet.show(getParentFragmentManager(), ""));
+        fab.setOnClickListener(v -> AddMeetingSheet.showSheet(getParentFragmentManager(), ""));
         view.findViewById(R.id.btn_menu).setOnClickListener(v -> {
             PopupMenu menu = new PopupMenu(requireContext(), v);
             menu.getMenu().add(0, 1, 0, "Import from calendar");
