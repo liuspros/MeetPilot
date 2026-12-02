@@ -181,7 +181,7 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             nav.setSelectedItemId(R.id.nav_meetings);
-            AddMeetingSheet.show(getSupportFragmentManager(), result.link);
+            AddMeetingSheet.showSheet(getSupportFragmentManager(), result.link);
         } else if (intent.hasExtra(NotificationHelper.EXTRA_TAB)) {
             nav.setSelectedItemId(R.id.nav_meetings);
         }
