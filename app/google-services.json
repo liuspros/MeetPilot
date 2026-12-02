@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "959812999324",
+    "project_id": "meetpilot-a2ba5",
+    "storage_bucket": "meetpilot-a2ba5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:959812999324:android:c8da8b9d35efb21533b559",
+        "android_client_info": {
+          "package_name": "com.coviespark.meetpilot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGkKsPOX-dT--Tjq4K0WIj70oNR_7Sk9I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

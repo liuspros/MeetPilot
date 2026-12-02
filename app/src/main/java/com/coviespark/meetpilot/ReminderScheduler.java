@@ -27,6 +27,20 @@ public final class ReminderScheduler {
     private ReminderScheduler() {
     }
 
+    /** A stable number for a meeting id, used to build alarm and notification ids. */
+    public static int keyOf(String id) {
+        return (id.hashCode() & 0x7fffffff) % 200_000_000;
+    }
+
+    public static int slotOf(int minutes) {
+        for (int i = 0; i < OFFSETS_MIN.length; i++) {
+            if (OFFSETS_MIN[i] == minutes) {
+                return i;
+            }
+        }
+        return 0;
+    }
+
     public static void schedule(Context context, Meeting meeting) {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am == null) {
@@ -42,7 +56,9 @@ public final class ReminderScheduler {
                 continue; // that reminder time is already past
             }
             PendingIntent pi = pendingIntent(context, meeting, i, PendingIntent.FLAG_UPDATE_CURRENT);
-            setAlarm(am, trigger, pi);
+            if (pi != null) {
+                setAlarm(am, trigger, pi);
+            }
         }
     }
 
@@ -52,10 +68,13 @@ public final class ReminderScheduler {
             return;
         }
         for (int i = 0; i < OFFSETS_MIN.length; i++) {
-            PendingIntent pi = pendingIntent(context, meeting, i, PendingIntent.FLAG_UPDATE_CURRENT);
-            am.cancel(pi);
-            pi.cancel();
+            PendingIntent pi = pendingIntent(context, meeting, i, PendingIntent.FLAG_NO_CREATE);
+            if (pi != null) {
+                am.cancel(pi);
+                pi.cancel();
+            }
         }
+        cancelLegacy(context, am, meeting);
     }
 
     public static void rescheduleAll(Context context, List<Meeting> meetings) {
@@ -75,14 +94,18 @@ public final class ReminderScheduler {
     }
 
     private static void setAlarm(AlarmManager am, long trigger, PendingIntent pi) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if (canExact(am)) {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (canExact(am)) {
+                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi);
+                } else {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi);
+                }
             } else {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi);
+                am.setExact(AlarmManager.RTC_WAKEUP, trigger, pi);
             }
-        } else {
-            am.setExact(AlarmManager.RTC_WAKEUP, trigger, pi);
+        } catch (SecurityException e) {
+            am.set(AlarmManager.RTC_WAKEUP, trigger, pi);
         }
     }
 
@@ -101,11 +124,26 @@ public final class ReminderScheduler {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             flags |= PendingIntent.FLAG_IMMUTABLE;
         }
-        return PendingIntent.getBroadcast(context, requestCode(meeting, index), intent, flags);
+        return PendingIntent.getBroadcast(context, keyOf(meeting.id) * 10 + index, intent, flags);
     }
 
-    static int requestCode(Meeting meeting, int index) {
-        int base = (int) (Math.abs(meeting.id / 1000L) % 100_000_000L);
-        return base * 10 + index;
+    /** Version 0.3 used numeric ids and a different request code; clear those alarms too. */
+    private static void cancelLegacy(Context context, AlarmManager am, Meeting meeting) {
+        if (!meeting.id.matches("\\d{10,18}")) {
+            return;
+        }
+        long id = Long.parseLong(meeting.id);
+        int base = (int) (Math.abs(id / 1000L) % 100_000_000L);
+        for (int i = 0; i < OFFSETS_MIN.length; i++) {
+            Intent intent = new Intent(context, ReminderReceiver.class);
+            intent.setAction("com.coviespark.meetpilot.REMINDER." + id + "." + i);
+            int flags = PendingIntent.FLAG_NO_CREATE
+                    | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
+            PendingIntent pi = PendingIntent.getBroadcast(context, base * 10 + i, intent, flags);
+            if (pi != null) {
+                am.cancel(pi);
+                pi.cancel();
+            }
+        }
     }
 }

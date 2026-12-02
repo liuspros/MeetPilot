@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#00897B</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand: purple to red -->
+    <color name="primary">#6D28D9</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#EDE9FE</color>
+    <color name="on_primary_container">#4C1D95</color>
+    <color name="accent">#E11D48</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="accent_container">#FFE4E9</color>
+    <color name="on_accent_container">#9F1239</color>
+
+    <color name="gradient_start">#5B21B6</color>
+    <color name="gradient_end">#D6204F</color>
+
+    <color name="screen_bg">#F7F5FB</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E7E2F3</color>
+    <color name="nav_bg">#FFFFFF</color>
+    <color name="text_primary">#1B1530</color>
+    <color name="text_secondary">#6B6480</color>
+    <color name="splash_bg">#5B21B6</color>
 </resources>

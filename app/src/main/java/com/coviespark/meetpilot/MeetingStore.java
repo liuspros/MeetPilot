@@ -12,7 +12,10 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/** Saves the meeting list on the phone so it survives closing the app or rebooting. */
+/**
+ * A copy of the signed-in user's meetings kept on the phone. Firestore is the source of truth;
+ * this cache lets the boot receiver restore alarms without waiting for the network.
+ */
 public final class MeetingStore {
 
     private static final String PREFS = "meetpilot";
@@ -29,8 +32,11 @@ public final class MeetingStore {
             JSONArray array = new JSONArray(json);
             for (int i = 0; i < array.length(); i++) {
                 JSONObject o = array.getJSONObject(i);
-                out.add(new Meeting(o.getLong("id"), o.getString("link"),
-                        o.getString("code"), o.getLong("start"), o.optString("title", "")));
+                // Older versions stored a numeric id and no owner: optString copes with both.
+                out.add(new Meeting(o.optString("id"), o.getString("link"),
+                        o.getString("code"), o.getLong("start"), o.optString("title", ""),
+                        o.optString("ownerId", ""), o.optString("ownerName", ""),
+                        o.optString("groupId", ""), o.optString("groupName", "")));
             }
         } catch (JSONException ignored) {
             // corrupted data: start fresh rather than crash
@@ -49,12 +55,20 @@ public final class MeetingStore {
                 o.put("code", m.code);
                 o.put("start", m.startMillis);
                 o.put("title", m.title);
+                o.put("ownerId", m.ownerId);
+                o.put("ownerName", m.ownerName);
+                o.put("groupId", m.groupId);
+                o.put("groupName", m.groupName);
                 array.put(o);
             }
         } catch (JSONException ignored) {
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putString(KEY, array.toString()).apply();
+    }
+
+    public static void clear(Context context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY).apply();
     }
 
     public static void sort(List<Meeting> meetings) {

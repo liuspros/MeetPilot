@@ -1,19 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MeetPilot</string>
-    <string name="channel_subtitle">Send a Meet link, I\'ll handle the rest</string>
-    <string name="input_hint">Paste a Google Meet link</string>
-    <string name="empty_text">No meetings yet.\nPaste a Google Meet link below, share one to MeetPilot from WhatsApp or Chrome, or use the menu to import from your calendar.</string>
-    <string name="send">Add meeting</string>
-    <string name="open_now">Open now</string>
-    <string name="remove">Remove</string>
-    <string name="more">More</string>
+    <string name="tagline">Never miss a meeting again</string>
 
-    <string name="menu_import">Import from calendar</string>
-    <string name="menu_recordings">Recordings</string>
-    <string name="menu_settings">Settings</string>
+    <string name="nav_meetings">Meetings</string>
+    <string name="nav_recordings">Recordings</string>
+    <string name="nav_groups">Groups</string>
+    <string name="nav_settings">Settings</string>
 
-    <string name="settings_title">Settings</string>
+    <string name="add_meeting">Add meeting</string>
+    <string name="join">Join</string>
+    <string name="stop">Stop</string>
+    <string name="input_hint">Google Meet link</string>
+    <string name="hint_title">Title (optional)</string>
+    <string name="hint_share_with">Share with</string>
+    <string name="empty_title">No meetings yet</string>
+    <string name="empty_text">Tap \"Add meeting\" and paste a Google Meet link, or share a link to MeetPilot from WhatsApp, Chrome or Gmail.</string>
+
+    <string name="recordings_empty">No recordings yet.\nOpen a meeting card, tap the menu and choose \"Record audio\".</string>
+    <string name="recording_active">Recording in progress</string>
+
+    <string name="create_group">New group</string>
+    <string name="join_group">Join with code</string>
+    <string name="groups_empty">Create a group for your class or team, then share its invite code. Meetings added to a group reach every member, with a push notification.</string>
+
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_password">Password</string>
+    <string name="forgot_password">Forgot password?</string>
+
+    <string name="section_account">ACCOUNT</string>
+    <string name="sign_out">Sign out</string>
+    <string name="send_verification">Send verification email</string>
+    <string name="notification_settings">Notification settings</string>
+
     <string name="settings_remind_header">REMIND ME BEFORE THE MEETING</string>
     <string name="remind_60">1 hour before</string>
     <string name="remind_30">30 minutes before</string>
