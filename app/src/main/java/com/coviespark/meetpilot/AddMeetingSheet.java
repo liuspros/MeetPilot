@@ -46,7 +46,7 @@ public class AddMeetingSheet extends BottomSheetDialogFragment {
     private MaterialButton btnDate;
     private MaterialButton btnTime;
 
-    public static void show(FragmentManager fm, String prefillLink) {
+    public static void showSheet(FragmentManager fm, String prefillLink) {
         AddMeetingSheet sheet = new AddMeetingSheet();
         Bundle args = new Bundle();
         args.putString(ARG_LINK, prefillLink);
